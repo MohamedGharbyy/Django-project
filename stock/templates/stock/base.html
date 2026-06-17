@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de stock</title>
+    <!-- Bootstrap CSS en local -->
+    <link rel="stylesheet" href="{% static 'stock/css/bootstrap.min.css' %}">
+</head>
+<body class="bg-light">
+
+    <!-- Barre de navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'liste_produits' %}">📦 Gestion Stock</a>
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="{% url 'liste_produits' %}">Produits</a>
+                <a class="nav-link" href="{% url 'liste_fournisseurs' %}">Fournisseurs</a>
+                <a class="nav-link" href="{% url 'ajouter_produit' %}">+ Ajouter produit</a>
+                <a class="nav-link" href="{% url 'ajouter_fournisseur' %}">+ Ajouter fournisseur</a>
+            </div>
+            <div class="navbar-nav">
+                {% if user.is_authenticated %}
+                    <span class="navbar-text text-light me-2">👤 {{ user.username }}</span>
+                    <form action="{% url 'logout' %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm">Connexion</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS (optionnel mais utile) -->
+    <script src="{% static 'stock/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

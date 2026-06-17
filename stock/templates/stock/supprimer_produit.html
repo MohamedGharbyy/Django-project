@@ -1,0 +1,12 @@
+{% extends 'stock/base.html' %}
+{% block content %}
+<h2>Supprimer le produit</h2>
+<div class="card p-4 shadow-sm">
+    <p>Êtes-vous sûr de vouloir supprimer le produit <strong>{{ produit.nom }}</strong> ?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a href="{% url 'liste_produits' %}" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

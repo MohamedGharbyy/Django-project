@@ -1,0 +1,9 @@
+{% extends 'stock/base.html' %}
+{% block content %}
+<div style="text-align: center; margin-top: 50px;">
+    <h2>Bienvenue dans l'application de Gestion de Stock</h2>
+    <p>Gérez vos produits et fournisseurs facilement.</p>
+    <a href="{% url 'liste_produits' %}" class="btn">Voir les produits</a>
+    <a href="{% url 'liste_fournisseurs' %}" class="btn">Voir les fournisseurs</a>
+</div>
+{% endblock %}
